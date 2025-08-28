@@ -1,0 +1,86 @@
+{
+  "name": "storytv-ios",
+  "version": "1.0.0",
+  "description": "StoryTV.ai iOS WebView Bundle",
+  "main": "dist/ios/main.js",
+  "private": true,
+  "scripts": {
+    "build:ios": "npm run clean:ios && npm run type-check:ios && webpack --config webpack.ios.config.js --mode production",
+    "build:ios-dev": "webpack --config webpack.ios.config.js --mode development",
+    "clean:ios": "rimraf dist/ios dist/ios-ts dist/.tsbuildinfo-ios",
+    "type-check:ios": "tsc --project tsconfig.ios.json --noEmit",
+    "watch:ios": "webpack --config webpack.ios.config.js --mode development --watch",
+    "analyze:ios": "webpack-bundle-analyzer dist/ios/main.*.js",
+    "test:ios": "jest --config jest.ios.config.js",
+    "validate:ios": "npm run type-check:ios && npm run lint:ios",
+    "lint:ios": "eslint src/**/*.{ts,tsx} --config .eslintrc.ios.json",
+    "deploy:ios": "npm run build:ios && npm run copy:ios-assets",
+    "copy:ios-assets": "node scripts/copy-ios-assets.js",
+    "serve:ios": "http-server dist/ios -p 8080 -c-1",
+    "bundle-size": "bundlesize --config .bundlesize.ios.json"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "autoprefixer": "^10.4.0",
+    "bundlesize": "^0.18.1",
+    "clean-webpack-plugin": "^4.0.0",
+    "css-loader": "^6.8.0",
+    "cssnano": "^6.0.0",
+    "eslint": "^8.45.0",
+    "html-webpack-plugin": "^5.5.0",
+    "http-server": "^14.1.0",
+    "jest": "^29.6.0",
+    "postcss": "^8.4.0",
+    "postcss-loader": "^7.3.0",
+    "rimraf": "^5.0.0",
+    "style-loader": "^3.3.0",
+    "terser-webpack-plugin": "^5.3.0",
+    "ts-jest": "^29.1.0",
+    "ts-loader": "^9.4.0",
+    "typescript": "^5.1.0",
+    "webpack": "^5.88.0",
+    "webpack-bundle-analyzer": "^4.9.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "dependencies": {
+    "idb": "^7.1.1",
+    "workbox-sw": "^7.0.0"
+  },
+  "browserslist": [
+    "iOS >= 12",
+    "Safari >= 12"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "bundlesize": [
+    {
+      "path": "dist/ios/main.*.js",
+      "maxSize": "200 kB"
+    },
+    {
+      "path": "dist/ios/vendors.*.js",
+      "maxSize": "150 kB"
+    },
+    {
+      "path": "dist/ios/services.*.js",
+      "maxSize": "100 kB"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BEXAI/storytv-ai.git"
+  },
+  "keywords": [
+    "ios",
+    "webview",
+    "typescript",
+    "video-generation",
+    "ai"
+  ],
+  "author": "BEXAI",
+  "license": "MIT"
+}

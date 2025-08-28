@@ -1,0 +1,122 @@
+{
+  "compilerOptions": {
+    /* iOS-Optimized TypeScript Configuration */
+    "target": "ES2018",                          /* iOS Safari supports ES2018 */
+    "lib": ["ES2018", "DOM", "DOM.Iterable"],    /* Include DOM APIs for WebView */
+    "module": "ESNext",                          /* Use ES modules for tree shaking */
+    "moduleResolution": "node",                  /* Node-style module resolution */
+    "allowJs": true,                             /* Allow importing JS files */
+    "checkJs": false,                            /* Don't check JS files for performance */
+    "jsx": "preserve",                           /* Preserve JSX for potential React integration */
+    
+    /* iOS Bundle Optimization */
+    "declaration": false,                        /* No .d.ts files needed for iOS */
+    "declarationMap": false,                     /* No declaration maps */
+    "sourceMap": false,                          /* Disable source maps for production */
+    "outDir": "./dist/ios-ts",                   /* TypeScript output directory */
+    "rootDir": "./src",                          /* Source root directory */
+    "composite": false,                          /* Not part of a composite project */
+    "tsBuildInfoFile": "./dist/.tsbuildinfo-ios", /* Build info file location */
+    "removeComments": true,                      /* Remove comments for smaller bundles */
+    "importHelpers": true,                       /* Import helpers from tslib */
+    "downlevelIteration": true,                  /* Support for-of on older targets */
+    
+    /* iOS Performance & Compatibility */
+    "strict": true,                              /* Enable all strict type checking */
+    "noImplicitAny": true,                       /* No implicit any types */
+    "strictNullChecks": true,                    /* Strict null checking */
+    "strictFunctionTypes": true,                 /* Strict function type checking */
+    "strictBindCallApply": true,                 /* Strict bind/call/apply */
+    "strictPropertyInitialization": true,       /* Strict class property initialization */
+    "noImplicitThis": true,                      /* No implicit this */
+    "alwaysStrict": true,                        /* Always emit "use strict" */
+    "noUnusedLocals": true,                      /* Report unused local variables */
+    "noUnusedParameters": true,                  /* Report unused parameters */
+    "exactOptionalPropertyTypes": true,          /* Exact optional property types */
+    "noImplicitReturns": true,                   /* Report missing return statements */
+    "noFallthroughCasesInSwitch": true,         /* Report fallthrough cases in switch */
+    "noUncheckedIndexedAccess": true,           /* Add undefined to index signature results */
+    "noImplicitOverride": true,                  /* Require explicit override keywords */
+    "noPropertyAccessFromIndexSignature": true, /* Require bracket notation for dynamic properties */
+    
+    /* iOS Module Resolution */
+    "moduleDetection": "auto",                   /* Auto-detect module vs script */
+    "resolveJsonModule": true,                   /* Allow importing JSON files */
+    "allowSyntheticDefaultImports": true,        /* Allow synthetic default imports */
+    "esModuleInterop": true,                     /* Enable ES module interop */
+    "forceConsistentCasingInFileNames": true,    /* Consistent file name casing */
+    
+    /* iOS WebView Specific */
+    "useDefineForClassFields": true,             /* Use define semantics for class fields */
+    "experimentalDecorators": false,              /* Disable decorators for iOS compatibility */
+    "emitDecoratorMetadata": false,              /* No decorator metadata */
+    
+    /* Path Mapping for iOS Module Structure */
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": ["*"],
+      "@types/*": ["types/*"],
+      "@assets/*": ["../assets/*"]
+    }
+  },
+  
+  "include": [
+    "src/main.ts",                              /* Main optimized TypeScript file */
+    "src/types/**/*"                            /* Type definitions */
+  ],
+  
+  "exclude": [
+    "node_modules",                              /* Exclude dependencies */
+    "dist",                                      /* Exclude build output */
+    "archive",                                   /* Exclude archived files */
+    "**/*.test.ts",                             /* Exclude test files from iOS build */
+    "**/*.spec.ts",
+    "**/*.test.tsx",
+    "**/*.spec.tsx",
+    "src/tests/**/*",                           /* Exclude test directories */
+    "cypress/**/*",                             /* Exclude e2e tests */
+    "jest.config.js",
+    "webpack.*.js",                             /* Exclude webpack configs from TS compilation */
+    "babel.config.js",
+    "postcss.config.js",
+    "node_modules/@types/glob/**/*"             /* Exclude problematic glob types */
+  ],
+  
+  /* TypeScript Project References for iOS Build */
+  "references": [],
+  
+  /* Compiler Performance for iOS Development */
+  "compileOnSave": false,                        /* Don't compile on save for performance */
+  "skipLibCheck": true,                          /* Skip lib checking for faster builds */
+  "skipDefaultLibCheck": true,                   /* Skip default library checks */
+  
+  /* iOS-Specific Type Checking */
+  "typeRoots": [
+    "./src/types"
+  ],
+  
+  "types": [
+    "dom"                                        /* DOM types for WebView only */
+  ],
+  
+  /* Watch Options for iOS Development */
+  "watchOptions": {
+    "watchFile": "useFsEvents",
+    "watchDirectory": "useFsEvents",
+    "fallbackPolling": "dynamicPriority",
+    "synchronousWatchDirectory": true,
+    "excludeDirectories": [
+      "**/node_modules",
+      "**/dist",
+      "**/archive"
+    ]
+  },
+  
+  "ts-node": {
+    "esm": true,
+    "compilerOptions": {
+      "module": "ESNext",
+      "target": "ES2018"
+    }
+  }
+}
